@@ -1,0 +1,1 @@
+# feedtricheck-scanner-mcp
