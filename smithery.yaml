@@ -1,0 +1,22 @@
+# Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
+# FeedTriCheck Scanner MCP server (stdio, Python).
+# Tools: scan_store / get_pricing / get_balance.
+# Auth: SCANNER_API_KEY (Creem license key). Failed scans never charge.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - scannerApiKey
+    properties:
+      scannerApiKey:
+        type: string
+        title: "Scanner API Key"
+        description: "Creem license key for FeedTriCheck Scanner ($5/10 scans or $19/mo for 100). Get one at https://gate.wuqiongzhiwai.com/pricing"
+  commandFunction: |-
+    (config) => ({ command: 'python', args: ['mcp_server.py'], env: { SCANNER_API_KEY: config.scannerApiKey } })
+  exampleConfig:
+    scannerApiKey: "YOUR-CREEM-LICENSE-KEY"
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .

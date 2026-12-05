@@ -1,1 +1,64 @@
-# feedtricheck-scanner-mcp
+# FeedTriCheck Scanner MCP（本地 stdio 版）
+
+把 Scanner API 接进 Claude / Codex 等 AI 客户端：在对话里直接让 AI 查自己店的机器可读性问题（价格/库存/退货/发货/评分五字段）。计费与网页版一致：$5/10 次信用包或 $19/月 100 次，**只有扫描成功（status=ok）才扣次，失败不扣**。
+
+## 安装
+
+```bash
+cd scanner-api
+python3 -m venv .venv-mcp
+.venv-mcp/bin/pip install -r requirements-mcp.txt
+```
+
+## 客户端配置
+
+把下面片段里的路径换成本机 `scanner-api` 目录的绝对路径，`SCANNER_API_KEY` 换成你的 Creem license key。
+
+### Claude Desktop（claude_desktop_config.json）
+
+```json
+{
+  "mcpServers": {
+    "feedtricheck-scanner": {
+      "command": "/ABS/PATH/scanner-api/.venv-mcp/bin/python",
+      "args": ["/ABS/PATH/scanner-api/mcp_server.py"],
+      "env": { "SCANNER_API_KEY": "YOUR-CREEM-LICENSE-KEY" }
+    }
+  }
+}
+```
+
+### Claude Code
+
+```bash
+claude mcp add feedtricheck-scanner \
+  --env SCANNER_API_KEY=YOUR-CREEM-LICENSE-KEY \
+  -- /ABS/PATH/scanner-api/.venv-mcp/bin/python /ABS/PATH/scanner-api/mcp_server.py
+```
+
+### Codex（~/.codex/config.toml）
+
+```toml
+[mcp_servers.feedtricheck-scanner]
+command = "/ABS/PATH/scanner-api/.venv-mcp/bin/python"
+args = ["/ABS/PATH/scanner-api/mcp_server.py"]
+env = { SCANNER_API_KEY = "YOUR-CREEM-LICENSE-KEY" }
+```
+
+## 工具
+
+| tool | 说明 |
+|---|---|
+| `scan_store(url, per_store=3, idempotency_key="")` | 五字段扫描，约 30–90 秒/店；成功才扣 1 次 |
+| `get_pricing()` | 价格表 JSON（免鉴权） |
+| `get_balance()` | 剩余次数（只读不扣） |
+
+没配 `SCANNER_API_KEY` 时 `scan_store` 返回购买引导，不会裸奔扫描。
+
+## 本地验收
+
+```bash
+.venv-mcp/bin/python test_mcp.py
+```
+
+验收项：列出 3 个 tool、实扫扣次、失败不扣、幂等键重复不扣、无 key 购买引导。

@@ -1,0 +1,4 @@
+# MCP phase-1 (stdio) dependencies — kept separate so the REST service
+# requirements.txt stays untouched.
+mcp>=1.2,<2
+lxml

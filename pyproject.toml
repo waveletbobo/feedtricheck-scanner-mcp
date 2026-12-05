@@ -1,0 +1,39 @@
+# PyPI packaging draft for the MCP Registry "packages" route.
+# STATUS: NOT yet published to PyPI (2026-12-05). Publish is a prerequisite
+# for `mcp-publisher publish` with the pypi package entry in server.json.
+# The PyPI README must contain the ownership marker line:
+#   mcp-name: io.github.waveletbobo/feedtricheck-scanner
+# (see README-pypi.md in the submission materials folder).
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feedtricheck-scanner-mcp"
+version = "1.0.0"
+description = "FeedTriCheck Scanner MCP server: scan Shopify/WooCommerce stores for AI-search readiness (structured data, GTIN, price/stock consistency)."
+readme = "README-pypi.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "无穷之外科技", email = "waveletbobo@gmail.com" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "License :: Other/Proprietary License",
+]
+dependencies = ["mcp>=1.2,<2", "lxml"]
+
+[project.urls]
+Homepage = "https://gate.wuqiongzhiwai.com/store-score"
+Repository = "https://github.com/waveletbobo/feedtricheck-scanner-mcp"
+
+[tool.setuptools]
+py-modules = ["mcp_server", "api", "billing", "scan"]
+
+[project.scripts]
+feedtricheck-scanner-mcp = "mcp_server:main"
