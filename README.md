@@ -2,6 +2,18 @@
 
 把 Scanner API 接进 Claude / Codex 等 AI 客户端：在对话里直接让 AI 查自己店的机器可读性问题（价格/库存/退货/发货/评分五字段）。计费与网页版一致：$5/10 次信用包或 $19/月 100 次，**只有扫描成功（status=ok）才扣次，失败不扣**。
 
+## 托管 API（Hosted API）
+
+无需本地部署，直接调用线上服务：
+
+- 服务地址：`https://feedtricheck-scanner-api.onrender.com`
+- `GET /health` — 存活检查，返回 `{"ok": true}`
+- `GET /pricing` — 定价（$0.50/次、$19/月含 100 次）
+- `GET /stats` — 公开计数：实测店家数、可发家数、已扣费扫描数、已付订单数（无隐私数据）
+- `GET /scan?url=<域名或网址>&per_store=3` — 扫描一店，需 `X-API-Key: <Creem license key>`
+
+网页版自查入口：`https://gate.wuqiongzhiwai.com/store-score`
+
 ## 安装
 
 ```bash

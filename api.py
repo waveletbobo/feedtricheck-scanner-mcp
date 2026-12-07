@@ -8,6 +8,8 @@ Wraps scan.py's scan_store() behind HTTP:
   GET /scan?url=<store-or-product-url>[&per_store=3]
       -> JSON: store status + per-product five-field readability score
   GET /pricing                     -> pricing tiers as JSON
+  GET /stats                       -> public counters (ledger store
+      counts + live billing counts, no PII)
 
 Five fields (each 1 = machine-readable & consistent, 0 = missing/conflicting,
 null = could not be determined from fetched pages — never fabricated):
@@ -152,6 +154,83 @@ PRICING = {
 }
 
 
+# --- Public counters for GET /stats (added 2026-12-07, S173-1) --------
+# Store counts are ledger constants, NOT live-computed: they are the
+# tail-line reading of the deep-research ledger
+# (深研迭代台账.md, tail line 802, batch638, 2026-12-07):
+#   cumulative 3,079 -> 3,085 scanned (实测), 2,194 -> 2,198 emailable (可发).
+# 口径: stores_scanned = cumulative scanned stores; stores_emailable =
+# subset with a reachable contact email / emailable. Update these two
+# constants when the ledger tail moves; do not invent a live count.
+# Known discrepancy (stated, not silently merged): recount R7
+# (2026-12-07 08:27, ledger line 799) recomputed line 798 (batch622)
+# true value 3,142 / 2,235, i.e. +75 / +51 vs the claimed tail at that
+# point. /stats follows the tail-line reading; the gap is disclosed
+# in stores_recount_note until the ledger is reconciled.
+LEDGER_STORES_SCANNED = 3085
+LEDGER_STORES_EMAILABLE = 2198
+LEDGER_STORES_SOURCE = ("深研迭代台账.md tail line 802 (batch638), "
+                        "2026-12-07: cumulative 3079->3085 scanned, "
+                        "2194->2198 emailable")
+LEDGER_STORES_RECOUNT_NOTE = (
+    "recount R7 2026-12-07 08:27: line 798 recount true value 3142/2235, "
+    "diff +75/+51 vs claimed tail, not merged; this endpoint follows "
+    "the tail-line reading")
+
+
+def _billing_counts():
+    """Live counters replayed from billing.jsonl (no PII, aggregates
+    only). Missing/unreadable ledger file -> zeros, never an error.
+
+    scans_charged: {"kind": "charge"} records (one per successful paid
+      scan deduction). orders_paid: distinct checkout_id values among
+      checkout.completed webhook events. licenses: licenses currently
+      in memory after load_state() replay."""
+    charged = 0
+    checkouts = set()
+    try:
+        with open(billing.BILLING_FILE, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if not isinstance(rec, dict):
+                    continue
+                if rec.get("kind") == "charge":
+                    charged += 1
+                elif (rec.get("kind") == "webhook_event"
+                        and rec.get("event_type") == "checkout.completed"
+                        and rec.get("checkout_id")):
+                    checkouts.add(rec["checkout_id"])
+    except OSError:
+        charged = 0
+        checkouts = set()
+    try:
+        licenses = len(getattr(billing, "_licenses", {}) or {})
+    except Exception:
+        licenses = 0
+    return charged, len(checkouts), licenses
+
+
+def _stats_payload():
+    charged, orders, licenses = _billing_counts()
+    return {
+        "ok": True,
+        "stores_scanned": LEDGER_STORES_SCANNED,
+        "stores_emailable": LEDGER_STORES_EMAILABLE,
+        "stores_source": LEDGER_STORES_SOURCE,
+        "stores_recount_note": LEDGER_STORES_RECOUNT_NOTE,
+        "scans_charged": charged,
+        "orders_paid": orders,
+        "licenses": licenses,
+        "as_of": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, code, payload):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -167,6 +246,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"ok": True})
         if u.path == "/pricing":
             return self._send(200, PRICING)
+        if u.path == "/stats":
+            return self._send(200, _stats_payload())
         if u.path == "/scan":
             q = parse_qs(u.query)
             url = (q.get("url") or [""])[0]
