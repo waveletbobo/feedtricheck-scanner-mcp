@@ -62,6 +62,7 @@ env = { SCANNER_API_KEY = "YOUR-CREEM-LICENSE-KEY" }
 | tool | 说明 |
 |---|---|
 | `scan_store(url, per_store=3, idempotency_key="")` | 五字段扫描，约 30–90 秒/店；成功才扣 1 次 |
+| `aeo_benchmark(score, missing="")` | AEO 分位查询：样本库 1,260 店（入批口径，含不可测），分布取 1,005 家唯一出分店冻结快照（2026-12-09），返回分位+修复清单，免费免鉴权 |
 | `get_pricing()` | 价格表 JSON（免鉴权） |
 | `get_balance()` | 剩余次数（只读不扣） |
 

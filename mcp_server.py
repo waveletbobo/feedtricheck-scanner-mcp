@@ -158,6 +158,23 @@ def scan_store(url: str, per_store: int = 3, idempotency_key: str = "") -> str:
 
 
 @mcp.tool()
+def aeo_benchmark(score: float, missing: str = "") -> str:
+    """Benchmark a store AEO score against our measured sample.
+
+    Sample: 1,260 stores entered (incl. unmeasurable), distribution
+    from 1,005 unique scored stores, frozen snapshot 2026-12-09.
+    `missing` is an optional comma list of issue keys (llms_txt,
+    structured_data, server_rendering, returns_policy,
+    shipping_policy, reviews, price_consistency, stock_consistency)
+    to tailor the fix checklist. Free, no auth, no charge.
+    """
+    import benchmark as _bench
+    keys = [k.strip() for k in missing.split(",") if k.strip()]
+    return json.dumps(_bench.aeo_benchmark(score, keys),
+                      ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
 def get_pricing() -> str:
     """Return FeedTriCheck Scanner pricing tiers as JSON (no auth)."""
     return json.dumps(api.PRICING, ensure_ascii=False, indent=2)
