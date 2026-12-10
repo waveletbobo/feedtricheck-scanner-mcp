@@ -223,6 +223,11 @@ def _billing_counts():
 
 def _stats_payload():
     charged, orders, licenses = _billing_counts()
+    try:
+        import usage_count
+        mcp_total, mcp_by_tool = usage_count.counts()
+    except Exception:
+        mcp_total, mcp_by_tool = 0, {}
     return {
         "ok": True,
         "stores_scanned": LEDGER_STORES_SCANNED,
@@ -232,6 +237,8 @@ def _stats_payload():
         "scans_charged": charged,
         "orders_paid": orders,
         "licenses": licenses,
+        "mcp_calls_total": mcp_total,
+        "mcp_calls_by_tool": mcp_by_tool,
         "as_of": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 

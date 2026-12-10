@@ -32,6 +32,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import api  # noqa: E402  (run_scan, PRICING, SCAN_LOCK)
 import billing  # noqa: E402  (authorize / charge / balance / load_state)
+import usage_count  # noqa: E402  (tool-call counter, no PII)
 
 from mcp.server.fastmcp import FastMCP  # noqa: E402
 
@@ -118,6 +119,7 @@ def scan_store(url: str, per_store: int = 3, idempotency_key: str = "") -> str:
     same (license, idempotency_key) pair is charged at most once.
     Requires SCANNER_API_KEY (Creem license) in the server env.
     """
+    usage_count.record("scan_store")
     key = _api_key()
     if not key:
         return json.dumps(_purchase_guidance(), ensure_ascii=False, indent=2)
@@ -168,6 +170,7 @@ def aeo_benchmark(score: float, missing: str = "") -> str:
     shipping_policy, reviews, price_consistency, stock_consistency)
     to tailor the fix checklist. Free, no auth, no charge.
     """
+    usage_count.record("aeo_benchmark")
     import benchmark as _bench
     keys = [k.strip() for k in missing.split(",") if k.strip()]
     return json.dumps(_bench.aeo_benchmark(score, keys),
@@ -177,6 +180,7 @@ def aeo_benchmark(score: float, missing: str = "") -> str:
 @mcp.tool()
 def get_pricing() -> str:
     """Return FeedTriCheck Scanner pricing tiers as JSON (no auth)."""
+    usage_count.record("get_pricing")
     return json.dumps(api.PRICING, ensure_ascii=False, indent=2)
 
 
@@ -184,6 +188,7 @@ def get_pricing() -> str:
 def get_balance() -> str:
     """Return remaining scan credits/quota for SCANNER_API_KEY.
     Read-only: never charges."""
+    usage_count.record("get_balance")
     key = _api_key()
     if not key:
         return json.dumps(_purchase_guidance(), ensure_ascii=False, indent=2)
