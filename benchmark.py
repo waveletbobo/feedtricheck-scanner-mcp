@@ -86,7 +86,7 @@ def aeo_benchmark(score, missing=None):
         },
         "fix_checklist": fixes,
         "next_step": "Free self-check: https://gate.wuqiongzhiwai.com/store-score"
-                     " | $19/mo monitoring: https://gate.wuqiongzhiwai.com/aeo-audit",
+                     " | $17/mo monitoring: https://gate.wuqiongzhiwai.com/aeo-audit",
         "source": "FeedTriCheck Scanner (gate.wuqiongzhiwai.com)",
     }
 

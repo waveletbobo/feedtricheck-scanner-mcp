@@ -146,7 +146,7 @@ PRICING = {
                  "Sold as a 10-scan credit pack ($5) via Creem.",
          "credit_pack_price": 5, "credit_pack_scans": 10,
          "checkout_url": os.environ.get("CREEM_CREDIT_PACK_CHECKOUT_URL", "")},
-        {"name": "starter", "price_per_month": 19, "scans_per_month": 100,
+        {"name": "starter", "price_per_month": 17, "scans_per_month": 100,
          "overage_per_scan": 0.50,
          "checkout_url": os.environ.get("CREEM_SUBSCRIPTION_CHECKOUT_URL", "")},
     ],
@@ -157,25 +157,30 @@ PRICING = {
 # --- Public counters for GET /stats (added 2026-12-07, S173-1) --------
 # Store counts are ledger constants, NOT live-computed: they are the
 # tail-line reading of the deep-research ledger
-# (深研迭代台账.md, tail line 802, batch638, 2026-12-07):
-#   cumulative 3,079 -> 3,085 scanned (实测), 2,194 -> 2,198 emailable (可发).
+# (深研迭代台账.md, tail line 807, batch641, 2026-12-07):
+#   cumulative 3,097 -> 3,103 scanned (实测), 2,208 -> 2,213 emailable (可发).
+# Line 805 (batch489, frozen +0/+0, real +6/+4 pending quality-officer
+# re-verification) and line 806 (batch543 void note) add nothing to the
+# cumulative; the tail-line cumulative stays 3,103 / 2,213.
 # 口径: stores_scanned = cumulative scanned stores; stores_emailable =
 # subset with a reachable contact email / emailable. Update these two
 # constants when the ledger tail moves; do not invent a live count.
-# Known discrepancy (stated, not silently merged): recount R7
-# (2026-12-07 08:27, ledger line 799) recomputed line 798 (batch622)
-# true value 3,142 / 2,235, i.e. +75 / +51 vs the claimed tail at that
-# point. /stats follows the tail-line reading; the gap is disclosed
-# in stores_recount_note until the ledger is reconciled.
-LEDGER_STORES_SCANNED = 3085
-LEDGER_STORES_EMAILABLE = 2198
-LEDGER_STORES_SOURCE = ("深研迭代台账.md tail line 802 (batch638), "
-                        "2026-12-07: cumulative 3079->3085 scanned, "
-                        "2194->2198 emailable")
+# Known discrepancy (stated, not silently merged): recount R11
+# (2026-12-07 13:35, ledger snapshot 807 lines) recomputed line 807
+# (batch641) true value 3,172 / 2,260, i.e. +69 / +47 vs the claimed
+# tail. R7's +75 / +51 was wrong (R8/R9 proved). /stats follows the
+# tail-line reading; the gap is disclosed in stores_recount_note until
+# the ledger is reconciled.
+LEDGER_STORES_SCANNED = 3103
+LEDGER_STORES_EMAILABLE = 2213
+LEDGER_STORES_SOURCE = ("深研迭代台账.md tail line 807 (batch641 +6/+5, "
+                        "batch489 frozen +0/+0, batch543 void note), "
+                        "2026-12-07: cumulative 3097->3103 scanned, "
+                        "2208->2213 emailable")
 LEDGER_STORES_RECOUNT_NOTE = (
-    "recount R7 2026-12-07 08:27: line 798 recount true value 3142/2235, "
-    "diff +75/+51 vs claimed tail, not merged; this endpoint follows "
-    "the tail-line reading")
+    "recount R11 2026-12-07 13:35: line 807 recount true value 3172/2260, "
+    "diff +69/+47 vs claimed tail, not merged; R7 +75/+51 superseded "
+    "(wrong); this endpoint follows the tail-line reading")
 
 
 def _billing_counts():

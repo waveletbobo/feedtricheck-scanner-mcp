@@ -16,7 +16,7 @@ We measured 1,100+ stores for AI-search readiness. Mean score: 25.8/100. Most st
 
 - Store score: https://gate.wuqiongzhiwai.com/store-score
 - AEO self-check: https://gate.wuqiongzhiwai.com/aeo-selfcheck
-- Sample report (58/100) + monthly monitoring $19/mo: https://gate.wuqiongzhiwai.com/aeo-audit.html
+- Sample report (58/100) + monthly monitoring $17/mo: https://gate.wuqiongzhiwai.com/aeo-audit.html
 - Full audit pack $49: https://wavelet12.gumroad.com/l/fpindv
 
 Disclosure: links above are our own products. The checklist is free to use and share with attribution.

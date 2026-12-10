@@ -19,7 +19,7 @@ score with an item-by-item fix list.
 ## Pricing
 
 - Credit pack: **$5 / 10 scans** (one-time)
-- Subscription: **$19/month / 100 scans**
+- Subscription: **$17/month / 100 scans**
 
 Buy at https://gate.wuqiongzhiwai.com/pricing — you receive a Creem license
 key by email. Free web check (no key): https://gate.wuqiongzhiwai.com/store-score

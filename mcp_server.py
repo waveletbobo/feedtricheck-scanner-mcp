@@ -63,7 +63,7 @@ def _purchase_guidance():
         "message": (
             "SCANNER_API_KEY is not set. FeedTriCheck Scanner needs a "
             "Creem license key: $5 for a 10-scan credit pack or "
-            "$19/month for 100 scans. Buy a pack, then set the license "
+            "$17/month for 100 scans. Buy a pack, then set the license "
             "key as the SCANNER_API_KEY environment variable in your "
             "MCP client config and retry."
         ),
