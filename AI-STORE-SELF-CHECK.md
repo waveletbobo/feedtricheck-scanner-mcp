@@ -36,12 +36,12 @@ A short plain-text file at `/llms.txt` that names your store, your main
 categories, and your key policies gives AI tools a clean summary to read
 instead of guessing from navigation menus.
 
-## Score your store
+## Check your store item by item
 
-Want the same checks run for you? Get a free store score in about
-30 seconds, no signup:
+Want the same checks run for you? Run the free item-by-item store check,
+no signup:
 
 https://gate.wuqiongzhiwai.com/store-score?utm_source=github&utm_medium=distribution&utm_campaign=20261210&utm_content=selfcheck&ref=github
 
-Fix the lowest-scoring item first, then run the check again and compare.
+Fix the first failing item, then run the check again and compare item by item.
 One readable product page beats a redesign nobody can crawl.

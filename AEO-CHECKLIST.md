@@ -1,6 +1,6 @@
 # Can ChatGPT recommend your store? Free AEO checklist
 
-We measured 1,100+ stores for AI-search readiness. Mean score: 25.8/100. Most stores fail on machine-readability, not on product.
+Most stores we check fail on machine-readability, not on product: the price, stock or policy a crawler needs is missing, script-only, or contradicts another source on the same site.
 
 ## 10-minute checklist
 
@@ -8,16 +8,15 @@ We measured 1,100+ stores for AI-search readiness. Mean score: 25.8/100. Most st
 2. **Structured data**: Product/Offer JSON-LD with price, availability, shipping, returns, rating.
 3. **No JS-only content**: price/stock must exist in server-rendered HTML (crawlers often skip JS).
 4. **robots.txt**: do not block GPTBot / OAI-SearchBot / PerplexityBot unless intentional.
-5. **Answer pages**: budget and occasion questions ("gift under $50", "for beginners") — in our sample, stores scored 0 mentions on these.
+5. **Answer pages**: budget and occasion questions ("gift under $50", "for beginners") — these are the questions shoppers actually ask assistants.
 6. **Consistent facts**: price, shipping time, return window identical on product page, policy page, and JSON-LD.
 7. **Freshness**: sitemap lastmod updated; stale feeds get dropped.
 
 ## Free self-check (no signup)
 
-- Store score: https://gate.wuqiongzhiwai.com/store-score
+- Free store check: https://gate.wuqiongzhiwai.com/store-score
 - AEO self-check: https://gate.wuqiongzhiwai.com/aeo-selfcheck
-- Sample report (58/100) + monthly monitoring $17/mo: https://gate.wuqiongzhiwai.com/aeo-audit.html
-- Full audit pack $49: https://wavelet12.gumroad.com/l/fpindv
+- Dated Trace Report US$49 / Human-Reviewed Audit US$69 / Monthly Re-check US$17/mo, item-by-item with no total score: https://gate.wuqiongzhiwai.com/pricing
 
 Disclosure: links above are our own products. The checklist is free to use and share with attribution.
 

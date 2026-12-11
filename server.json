@@ -1,1 +1,30 @@
-{"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json", "description": "Five-field machine-readability scan for Shopify/WooCommerce stores (structured price/stock consistency, returns, shipping, reviews) for agents; charges only when a scan succeeds.", "name": "io.github.waveletbobo/feedtricheck-scanner", "packages": [{"environmentVariables": [{"description": "Creem license key for FeedTriCheck Scanner ($17/mo, 100 scans). Without it, scan_store returns purchase guidance and never scans.", "isRequired": true, "isSecret": true, "name": "SCANNER_API_KEY"}], "identifier": "feedtricheck-scanner-mcp", "registryType": "pypi", "transport": {"type": "stdio"}, "version": "1.0.2"}], "repository": {"source": "github", "url": "https://github.com/waveletbobo/feedtricheck-scanner-mcp"}, "title": "FeedTriCheck Scanner", "version": "1.0.2", "websiteUrl": "https://gate.wuqiongzhiwai.com/store-score"}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Item-by-item machine-readability checks for Shopify/WooCommerce stores (structured price/stock, returns, shipping, reviews; 1/0/null per field, no total score) for agents.",
+  "name": "io.github.waveletbobo/feedtricheck-scanner",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Existing FeedTriCheck license key (new scanner keys are not currently sold; current offers are the US$49 report, US$69 audit and US$17/mo re-check at https://gate.wuqiongzhiwai.com/pricing). Without it, scan_store returns the current offers and never scans.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SCANNER_API_KEY"
+        }
+      ],
+      "identifier": "feedtricheck-scanner-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.3"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/waveletbobo/feedtricheck-scanner-mcp"
+  },
+  "title": "FeedTriCheck Scanner",
+  "version": "1.0.3",
+  "websiteUrl": "https://gate.wuqiongzhiwai.com/store-score"
+}

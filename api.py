@@ -6,7 +6,8 @@ Wraps scan.py's scan_store() behind HTTP:
 
   GET /health                      -> {"ok": true}
   GET /scan?url=<store-or-product-url>[&per_store=3]
-      -> JSON: store status + per-product five-field readability score
+      -> JSON: store status + per-product five item-by-item fields
+      (1/0/null each, no total score)
   GET /pricing                     -> pricing tiers as JSON
   GET /stats                       -> public counters (ledger store
       counts + live billing counts, no PII)
@@ -138,14 +139,80 @@ def run_scan(url, per_store):
     }
 
 
-PRICING = {
-    "currency": "USD",
-    "tiers": [
-        {"name": "starter", "price_per_month": 17, "scans_per_month": 100,
-         "checkout_url": os.environ.get("CREEM_SUBSCRIPTION_CHECKOUT_URL", "")},
-    ],
-    "auth": "Send your Creem license key as the X-API-Key header on /scan.",
-}
+# Current offers, copied from https://gate.wuqiongzhiwai.com/pricing
+# (read 2026-12-11). No standalone scan-credit tier is sold.
+PRICING = {'currency': 'USD',
+ 'pricing_url': 'https://gate.wuqiongzhiwai.com/pricing',
+ 'scanner_keys': 'Standalone scan credits and new scanner license keys are '
+                 'not currently sold, and these offers do not include an MCP '
+                 'scanner key. Existing license keys keep working.',
+ 'tiers': [{'name': 'Dated Trace Report',
+            'price': 'US$49',
+            'billing': 'one-time',
+            'deliverables': ['Scope: your home page plus up to 4 public URLs '
+                             'you send us, with robots.txt and llms.txt',
+                             'Eight sections per page: title and meta; '
+                             'JSON-LD; llms.txt, reported as fact; robots '
+                             'access for 8 named AI crawlers; raw-HTML '
+                             'readability; content and trust signals; '
+                             'accessibility static items; shopping-agent '
+                             'readiness',
+                             'Fetch time and HTTP status for every page, '
+                             'dated',
+                             'JSON-LD block count per page, with price, '
+                             'currency, availability and GTIN fields read '
+                             'out where present',
+                             'Cross-source diff: schema price, visible price '
+                             'and llms.txt side by side, disagreements '
+                             'shown, stale side never guessed',
+                             'A dated single-source line for any page with '
+                             'no price in schema',
+                             'A named fix list: the page, the field, the '
+                             'values found, and what to change',
+                             'One re-run of the same pages and list: ask by '
+                             'email within 30 days after delivery; we email '
+                             'it within 48 hours of your request',
+                             'One dated HTML report file by email; scripts '
+                             'run the checks and a person assembles the '
+                             'file']},
+           {'name': 'Human-Reviewed Audit',
+            'price': 'US$69',
+            'billing': 'one-time',
+            'deliverables': ['The same scope, eight sections, field '
+                             'read-out, cross-source diff, single-source '
+                             'lines and dated HTML report file as the Dated '
+                             'Trace Report',
+                             'A person reads every finding against the '
+                             'fetched pages and removes false flags',
+                             'The fix list put in fix-first order, with the '
+                             'reason for each item',
+                             'Thirty days after delivery we re-check the '
+                             'same pages ourselves, without you asking, and '
+                             'email a before-and-after item list; this is '
+                             'the included re-run, scheduled by us']},
+           {'name': 'Monthly Re-check',
+            'price': 'US$17/mo',
+            'billing': 'monthly',
+            'deliverables': ['Scope: your home page plus up to 4 public URLs '
+                             'you register with us, with robots.txt and '
+                             'llms.txt',
+                             'The same eight sections and cross-source price '
+                             'diff as the Dated Trace Report, re-run once '
+                             'per paid month',
+                             'A dated item list by email each month, with '
+                             'every change against the previous check named, '
+                             'plus an updated fix list',
+                             'First re-check within 48 hours after you '
+                             'register your URLs by email; later months '
+                             'within 48 hours after each monthly payment',
+                             'Cancel anytime and future billing stops']}],
+ 'terms': 'Every tier checks public page signals only. None queries ChatGPT '
+          'or Perplexity live, and no score or ranking is sold here. After '
+          'payment, email your home page and up to 4 more public URLs to '
+          'waveletbobo@gmail.com. Delivery: by email within 48 hours after '
+          'payment and your details are complete.',
+ 'auth': 'Existing license holders send their key as the X-API-Key header on '
+         '/scan.'}
 
 
 # --- Public counters for GET /stats (added 2026-12-07, S173-1) --------

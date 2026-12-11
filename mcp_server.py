@@ -18,7 +18,8 @@ Tools:
                      (read-only, no charge)
 
 Auth: environment variable SCANNER_API_KEY (Creem license key).
-Without it, scan_store returns purchase guidance and never scans.
+Without it, scan_store returns the current offers and never scans.
+New scanner keys are not currently sold; see api.PRICING.
 
 Run (stdio):  SCANNER_API_KEY=<license> python3 mcp_server.py
 Billing ledger: billing.load_state() replays billing.jsonl from
@@ -56,17 +57,20 @@ def _purchase_guidance():
     for t in api.PRICING.get("tiers", []):
         tiers.append({
             "name": t.get("name"),
-            "checkout_url": t.get("checkout_url") or "",
+            "pricing_url": api.PRICING.get("pricing_url", ""),
         })
     return {
         "ok": False,
         "error": "missing_api_key",
         "message": (
-            "SCANNER_API_KEY is not set. FeedTriCheck Scanner needs a "
-            "Creem license key: $17/month for 100 scans. "
-            "Subscribe, then set the license "
-            "key as the SCANNER_API_KEY environment variable in your "
-            "MCP client config and retry."
+            "SCANNER_API_KEY is not set. scan_store needs an existing "
+            "FeedTriCheck license key; standalone scan credits and new "
+            "scanner keys are not currently sold. The current paid offers "
+            "are the US$49 Dated Trace Report, the US$69 Human-Reviewed "
+            "Audit and the US$17/mo Monthly Re-check at "
+            "https://gate.wuqiongzhiwai.com/pricing (they do not include "
+            "an MCP scanner key). If you already hold a key, set it as "
+            "SCANNER_API_KEY in your MCP client config and retry."
         ),
         "pricing": api.PRICING,
         "tiers": tiers,
@@ -93,9 +97,14 @@ def _summarize(result):
     for i, p in enumerate(products, 1):
         title = (p.get("title") or p.get("url") or f"商品{i}")[:60]
         lines.append(f"[{i}] {title}")
-        score = p.get("five_field_score") or {}
+        items = p.get("five_field_score") or {}
+        passed = sum(1 for k, _ in FIELD_LABELS if items.get(k) == 1)
+        unknown = sum(1 for k, _ in FIELD_LABELS if items.get(k) is None)
+        lines.append(f"  逐项计数：{passed}/5 项可读且一致"
+                     + (f"，{unknown} 项未检出" if unknown else "")
+                     + "（无总分）")
         for key, label in FIELD_LABELS:
-            lines.append(f"  {_field_mark(score.get(key))} {label}")
+            lines.append(f"  {_field_mark(items.get(key))} {label}")
     bill = result.get("billing") or {}
     if bill.get("charged"):
         lines.append(f"计费：已扣 1 次，剩余 {bill.get('remaining')} 次。")
@@ -111,9 +120,10 @@ def _summarize(result):
 @mcp.tool()
 def scan_store(url: str, per_store: int = 3, idempotency_key: str = "") -> str:
     """Scan a Shopify/WooCommerce store for machine-readability problems
-    (five-field score: total_price, stock, returns, shipping, reviews).
+    (five item-by-item fields: total_price, stock, returns, shipping,
+    reviews; each 1/0/null, no total score).
 
-    Takes roughly 30-90 seconds per store. Charges 1 credit ONLY when
+    Takes roughly 30-90 seconds per store. Deducts one scan from an existing license ONLY when
     the scan succeeds (status == "ok"); unreachable or unparseable
     stores are free. Pass idempotency_key to make retries safe — the
     same (license, idempotency_key) pair is charged at most once.
@@ -162,7 +172,7 @@ def scan_store(url: str, per_store: int = 3, idempotency_key: str = "") -> str:
 
 @mcp.tool()
 def get_pricing() -> str:
-    """Return FeedTriCheck Scanner pricing tiers as JSON (no auth)."""
+    """Return the current report/audit/monthly re-check offers as JSON (no auth)."""
     usage_count.record("get_pricing")
     return json.dumps(api.PRICING, ensure_ascii=False, indent=2)
 
