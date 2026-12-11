@@ -141,13 +141,7 @@ def run_scan(url, per_store):
 PRICING = {
     "currency": "USD",
     "tiers": [
-        {"name": "pay_as_you_go", "price_per_scan": 0.50,
-         "note": "One store scan (up to 3 product pages) per call. "
-                 "Sold as a 10-scan credit pack ($5) via Creem.",
-         "credit_pack_price": 5, "credit_pack_scans": 10,
-         "checkout_url": os.environ.get("CREEM_CREDIT_PACK_CHECKOUT_URL", "")},
         {"name": "starter", "price_per_month": 17, "scans_per_month": 100,
-         "overage_per_scan": 0.50,
          "checkout_url": os.environ.get("CREEM_SUBSCRIPTION_CHECKOUT_URL", "")},
     ],
     "auth": "Send your Creem license key as the X-API-Key header on /scan.",

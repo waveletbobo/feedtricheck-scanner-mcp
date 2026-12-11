@@ -12,7 +12,7 @@ startCommand:
       scannerApiKey:
         type: string
         title: "Scanner API Key"
-        description: "Creem license key for FeedTriCheck Scanner ($5/10 scans or $17/mo for 100). Get one at https://gate.wuqiongzhiwai.com/pricing"
+        description: "Creem license key for FeedTriCheck Scanner ($17/mo for 100 scans). Get one at https://gate.wuqiongzhiwai.com/pricing"
   commandFunction: |-
     (config) => ({ command: 'python', args: ['mcp_server.py'], env: { SCANNER_API_KEY: config.scannerApiKey } })
   exampleConfig:

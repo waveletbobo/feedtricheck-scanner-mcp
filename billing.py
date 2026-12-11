@@ -10,7 +10,7 @@ Secrets are read from environment variables ONLY (never hardcoded):
   CREEM_WEBHOOK_SECRET        HMAC key for the `creem-signature` header
   CREEM_API_KEY               reserved for license re-checks against Creem
   CREEM_SUBSCRIPTION_PRODUCT_ID   prod_... of the $17/month product (optional)
-  CREEM_CREDIT_PACK_PRODUCT_ID    prod_... of the $5/10-scan pack (optional)
+  CREEM_CREDIT_PACK_PRODUCT_ID    prod_... of a credit pack (optional, not currently sold)
   CREEM_CREDIT_PACK_CREDITS       scans granted per pack purchase (default 10)
   CREEM_SUBSCRIPTION_MONTHLY_QUOTA scans included per subscription month (default 100)
   SCANNER_REQUIRE_AUTH        "0" disables /scan auth (rollback switch, default on)

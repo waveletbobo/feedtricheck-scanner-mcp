@@ -63,8 +63,8 @@ def _purchase_guidance():
         "error": "missing_api_key",
         "message": (
             "SCANNER_API_KEY is not set. FeedTriCheck Scanner needs a "
-            "Creem license key: $5 for a 10-scan credit pack or "
-            "$17/month for 100 scans. Buy a pack, then set the license "
+            "Creem license key: $17/month for 100 scans. "
+            "Subscribe, then set the license "
             "key as the SCANNER_API_KEY environment variable in your "
             "MCP client config and retry."
         ),
@@ -158,23 +158,6 @@ def scan_store(url: str, per_store: int = 3, idempotency_key: str = "") -> str:
     return (_summarize(result) + "\n\n"
             + json.dumps(result, ensure_ascii=False, indent=2))
 
-
-@mcp.tool()
-def aeo_benchmark(score: float, missing: str = "") -> str:
-    """Benchmark a store AEO score against our measured sample.
-
-    Sample: 1,260 stores entered (incl. unmeasurable), distribution
-    from 1,005 unique scored stores, frozen snapshot 2026-12-09.
-    `missing` is an optional comma list of issue keys (llms_txt,
-    structured_data, server_rendering, returns_policy,
-    shipping_policy, reviews, price_consistency, stock_consistency)
-    to tailor the fix checklist. Free, no auth, no charge.
-    """
-    usage_count.record("aeo_benchmark")
-    import benchmark as _bench
-    keys = [k.strip() for k in missing.split(",") if k.strip()]
-    return json.dumps(_bench.aeo_benchmark(score, keys),
-                      ensure_ascii=False, indent=2)
 
 
 @mcp.tool()

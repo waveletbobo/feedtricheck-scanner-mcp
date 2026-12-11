@@ -12,7 +12,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "feedtricheck-scanner-mcp"
 version = "1.0.2"
-description = "FeedTriCheck Scanner MCP server: agent-callable evaluation benchmark for Shopify/WooCommerce AI-search readiness, ranked against a 1,260-store measured sample."
+description = "FeedTriCheck Scanner MCP server: five-field machine-readability scan for Shopify/WooCommerce stores (structured price/stock, returns, shipping, reviews), charges only on successful scans."
 readme = "README-pypi.md"
 requires-python = ">=3.10"
 license = { text = "Proprietary" }
