@@ -1,9 +1,8 @@
-# PyPI packaging draft for the MCP Registry "packages" route.
-# STATUS: NOT yet published to PyPI (2026-12-05). Publish is a prerequisite
-# for `mcp-publisher publish` with the pypi package entry in server.json.
-# The PyPI README must contain the ownership marker line:
+# PyPI package. README-pypi.md carries the MCP ownership marker:
 #   mcp-name: io.github.waveletbobo/feedtricheck-scanner
-# (see README-pypi.md in the submission materials folder).
+# 1.0.3 (2026-12-11): copy aligned to the live pricing page (US$49/US$69/
+# US$17-mo report, audit and re-check; no scan credits, no total score),
+# usage_count added to py-modules (mcp_server imports it; 1.0.2 omitted it).
 
 [build-system]
 requires = ["setuptools>=61"]
@@ -11,8 +10,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "feedtricheck-scanner-mcp"
-version = "1.0.2"
-description = "FeedTriCheck Scanner MCP server: five-field machine-readability scan for Shopify/WooCommerce stores (structured price/stock, returns, shipping, reviews), charges only on successful scans."
+version = "1.0.3"
+description = "FeedTriCheck Scanner MCP server: item-by-item machine-readability checks for Shopify/WooCommerce stores (structured price/stock, returns, shipping, reviews; 1/0/null per field, no total score)."
 readme = "README-pypi.md"
 requires-python = ">=3.10"
 license = { text = "Proprietary" }
@@ -33,7 +32,7 @@ Homepage = "https://gate.wuqiongzhiwai.com/store-score"
 Repository = "https://github.com/waveletbobo/feedtricheck-scanner-mcp"
 
 [tool.setuptools]
-py-modules = ["mcp_server", "api", "billing", "scan"]
+py-modules = ["mcp_server", "api", "billing", "scan", "usage_count"]
 
 [project.scripts]
 feedtricheck-scanner-mcp = "mcp_server:main"
