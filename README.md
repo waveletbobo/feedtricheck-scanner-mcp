@@ -1,3 +1,22 @@
+# FeedTriCheck Scanner MCP server — Shopify and WooCommerce structured-data checks for AI agents
+
+An MCP server (local stdio) that lets Claude, Codex and other MCP clients
+check whether a Shopify or WooCommerce store is machine-readable before an
+agent edits it: structured price against the visible price, stock status,
+returns page, shipping page and `aggregateRating` reviews, reported item
+by item as 1 / 0 / null per product. No total score and no ranking — the
+fields an AI shopping agent or AI search crawler has to read, and whether
+each one is there. Tools: `scan_store`, `get_pricing`, `get_balance`.
+`scan_store` needs an existing `SCANNER_API_KEY` license and charges only
+when a scan succeeds; current report, audit and re-check offers are at
+https://gate.wuqiongzhiwai.com/pricing?src=github-feedtricheck-scanner-mcp
+
+Dated check (2026-12-11): parsing `mcp_server.py` on that date listed
+exactly 3 MCP tools — `scan_store`, `get_pricing`, `get_balance` — and this
+README, `server.json` and the tool descriptions carry no benchmark rank, no
+total score and no retired price. That is a source check, not a live store
+scan; a scan needs your own existing key.
+
 # FeedTriCheck Scanner MCP（本地 stdio 版）
 
 把 Scanner API 接进 Claude / Codex 等 AI 客户端：在对话里直接让 AI 查自己店的机器可读性问题（价格/库存/退货/发货/评分五字段）。给 agent 在动手改店之前先量一遍机器可读性，改完复测验证。每件商品逐项报五字段（1=可读且一致 / 0=缺失或冲突 / null=未检出）加逐项计数，**无总分**。`scan_store` 需已有的 `SCANNER_API_KEY` license，**只有扫描成功（status=ok）才扣 1 次，失败不扣**；单独的扫描次数与新 scanner key 目前不售，下面的报告/审计/复查也不含 MCP scanner key，已有 key 照常可用。
@@ -8,11 +27,11 @@
 
 - 服务地址：`https://feedtricheck-scanner-api.onrender.com`
 - `GET /health` — 存活检查，返回 `{"ok": true}`
-- `GET /pricing` — 现行三档（US$49 报告 / US$69 审计 / US$17/月复查）JSON
+- `GET /pricing` — 托管 API 自己的定价 JSON（以线上回读为准；报告/审计/复查三档见本页下方与定价页）
 - `GET /stats` — 公开计数：实测店家数、可发家数、已扣费扫描数、已付订单数（无隐私数据）
 - `GET /scan?url=<域名或网址>&per_store=3` — 扫描一店，需 `X-API-Key: <已有 license key>`
 
-网页版自查入口：`https://gate.wuqiongzhiwai.com/store-score`
+网页版自查入口：https://gate.wuqiongzhiwai.com/store-score?src=github-feedtricheck-scanner-mcp
 
 ## 安装
 
@@ -112,6 +131,6 @@ After payment, email your home page and up to 4 more public URLs to waveletbobo@
 
 Delivery: by email within 48 hours after payment and your details are complete. Our order inbox is checked every day.
 
-Order and full terms: https://gate.wuqiongzhiwai.com/pricing
+Order and full terms: https://gate.wuqiongzhiwai.com/pricing?src=github-feedtricheck-scanner-mcp
 
 支持邮箱：waveletbobo@gmail.com
