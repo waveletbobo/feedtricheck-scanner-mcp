@@ -1,0 +1,154 @@
+initialize: {"name":"gate-mcp","version":"0.1.0"} 2024-11-05
+tools/list: check_ai_crawler, check_store
+check_ai_crawler isError=false ms=3802
+{
+ "tool": "ai-crawler-blocked-checker",
+ "version": "v1-isolated 2026-12-11",
+ "checked_at": "2026-12-13T23:44:25.381Z",
+ "input": "allbirds.com",
+ "origin": "https://allbirds.com",
+ "homepage_http": 200,
+ "robots": {
+  "http": 200,
+  "state": "ok",
+  "bytes": 2301,
+  "sitemap_declared": true
+ },
+ "note": "robots.txt rules only. A CDN or firewall can still refuse a crawler this file allows; confirm in your CDN logs.",
+ "paths_tested": [
+  "/",
+  "/products/digital-gift-cards",
+  "/collections/bfcm-mens"
+ ],
+ "search": [
+  {
+   "bot": "OAI-SearchBot",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  },
+  {
+   "bot": "PerplexityBot",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  },
+  {
+   "bot": "Claude-SearchBot",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  }
+ ],
+ "user_fetchers": [
+  {
+   "bot": "ChatGPT-User",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  },
+  {
+   "bot": "Claude-User",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  },
+  {
+   "bot": "Perplexity-User",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  }
+ ],
+ "training_reported_only": [
+  {
+   "bot": "GPTBot",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  },
+  {
+   "bot": "ClaudeBot",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  },
+  {
+   "bot": "CCBot",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  },
+  {
+   "bot": "Google-Extended",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  }
+ ],
+ "googlebot": {
+  "bot": "Googlebot",
+  "blocked": false,
+  "sitewide": false,
+  "blocked_paths": {},
+  "group": "*"
+ },
+ "verdict": "allowed",
+ "summary": "ChatGPT, Perplexity and Claude search crawlers are allowed on the store pages we tested."
+}
+check_store isError=false ms=2539
+{
+ "tool": "gate-check-store",
+ "version": "v0.1.0",
+ "checked_at": "2026-12-13T23:44:27.940Z",
+ "input": "allbirds.com",
+ "origin": "https://allbirds.com",
+ "crawler_verdict": "allowed",
+ "crawler_summary": "ChatGPT, Perplexity and Claude search crawlers are allowed on the store pages we tested.",
+ "search_crawlers": [
+  {
+   "bot": "OAI-SearchBot",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  },
+  {
+   "bot": "PerplexityBot",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  },
+  {
+   "bot": "Claude-SearchBot",
+   "blocked": false,
+   "sitewide": false,
+   "blocked_paths": {},
+   "group": "*"
+  }
+ ],
+ "llms_txt": {
+  "http": 200,
+  "present": true,
+  "bytes": 5767
+ },
+ "homepage": {
+  "http": 200,
+  "title_present": true,
+  "meta_description_present": true,
+  "json_ld_present": false,
+  "sitemap_declared_in_robots": true
+ },
+ "note": "Read-only snapshot of public files. No AI answer was sampled; this does not guarantee ranking, citation, or sales."
+}

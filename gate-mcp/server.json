@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.waveletbobo/gate-mcp",
+  "title": "Gate MCP",
+  "description": "Check whether AI search crawlers can read your store: dated robots.txt verdict + llms.txt signals. Read-only.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/waveletbobo/feedtricheck-scanner-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "gate-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
