@@ -134,3 +134,10 @@ Delivery: by email within 48 hours after payment and your details are complete. 
 Order and full terms: https://gate.wuqiongzhiwai.com/pricing?src=github-feedtricheck-scanner-mcp
 
 支持邮箱：waveletbobo@gmail.com
+
+## Paid packs by the same maker
+
+Two local, standard-library-only Python packs (no install, no account, no network calls):
+
+- **ShipGate Pack — Pre-Launch Checker for AI-Built Pages (US$14.99)**: run it on your project folder before strangers see it — leaked secret patterns, placeholder copy, dead buttons, broken local links, missing title/meta/viewport/og; exit 0 means ship, exit 1 means do not ship yet. https://wavelet12.gumroad.com/l/phgcbm
+- **Claude Config Pack — Generate a CLAUDE.md Built Not to Drift (US$9.99)**: 3 role templates plus a 10-point config checker (goal, audience, constraints, done_when, verify, evidence, kill_line, workflow, output_format, ask_rule). https://wavelet12.gumroad.com/l/egclfs
